@@ -1,9 +1,4 @@
-/**
- * Editable site content: services, pricing and placeholders.
- * Prices are intentionally null until the business supplies real figures.
- */
-
-import { priceOf } from './pricing'
+/** FreshSpin services and image assets. Prices are maintained in pricing.ts. */
 
 const img = (id: string) => `https://cdn.magicpatterns.com/patterns/generated-images/${id}.jpg`
 
@@ -26,91 +21,49 @@ export type Service = {
   summary: string
   detail: string
   image: string
-  /** KSh amount, or null while pricing is unconfirmed. */
-  priceFrom: number | null
-  unit: string
 }
 
 export const SERVICES: Service[] = [
   {
     id: 'wash-fold',
-    name: 'Wash & Fold',
-    summary: 'Everyday clothing, washed, dried and folded with care.',
-    detail:
-      'Sorted by colour and fabric, washed at the right temperature, and returned folded and ready for the drawer.',
+    name: 'Wash and Fold',
+    summary: 'Everyday laundry, washed and neatly folded.',
+    detail: 'KSh 100 per kg. Laundry is handled with care and returned ready to put away.',
     image: IMAGES.washFold,
-    priceFrom: priceOf('wash-fold'),
-    unit: 'per kg',
   },
   {
-    id: 'dry-cleaning',
-    name: 'Dry Cleaning',
-    summary: 'Suits, dresses and tailoring that need a gentler hand.',
-    detail:
-      'Structured garments are inspected, spot-treated and cleaned to preserve shape, finish and colour.',
-    image: IMAGES.dryCleaning,
-    priceFrom: priceOf('shirt'),
-    unit: 'per item',
+    id: 'curtains',
+    name: 'Curtains and Sheers',
+    summary: 'Freshen up curtains and sheers.',
+    detail: 'KSh 250 per kg.',
+    image: IMAGES.household,
+  },
+  {
+    id: 'pillows',
+    name: 'Pillows',
+    summary: 'Care for the pillows you use every day.',
+    detail: 'KSh 250 per pillow.',
+    image: IMAGES.bedding,
+  },
+  {
+    id: 'duvet-wash',
+    name: 'Duvet Washing',
+    summary: 'Duvet washing with size-based pricing.',
+    detail: '4×6: KSh 500 · 5×6: KSh 600 · 6×6: KSh 700 · 7×7: KSh 800.',
+    image: IMAGES.bedding,
+  },
+  {
+    id: 'shoes',
+    name: 'Shoe Cleaning',
+    summary: 'A refresh for everyday shoes.',
+    detail: 'KSh 200 per pair.',
+    image: IMAGES.delicates,
   },
   {
     id: 'ironing',
-    name: 'Professional Ironing',
-    summary: 'Crisp collars, sharp creases and shirts ready for Monday.',
-    detail: 'Hand-finished pressing for shirts, trousers and linens, returned on hangers or folded.',
+    name: 'Ironing Services',
+    summary: 'Neatly pressed household linen and clothing.',
+    detail: 'Duvets: KSh 200 · Bed sheets: KSh 200 · Shirts: KSh 30 · Trousers: KSh 30 (per item).',
     image: IMAGES.ironing,
-    priceFrom: priceOf('shirt-ironing'),
-    unit: 'per item',
-  },
-  {
-    id: 'bedding',
-    name: 'Duvet & Bedding',
-    summary: 'Duvets, sheets and covers refreshed for better rest.',
-    detail: 'Large items cleaned thoroughly and dried completely, so bedding comes home fresh.',
-    image: IMAGES.bedding,
-    priceFrom: priceOf('bedsheet'),
-    unit: 'per item',
-  },
-  {
-    id: 'delicates',
-    name: 'Delicate Garment Care',
-    summary: 'Silk, wool, lace and occasion wear, treated individually.',
-    detail:
-      'Care labels are read, fibres respected, and each piece is handled on its own — never in a bulk load.',
-    image: IMAGES.delicates,
-    priceFrom: null,
-    unit: 'per item',
-  },
-  {
-    id: 'household',
-    name: 'Household Laundry',
-    summary: 'Towels, table linen and curtains for the whole home.',
-    detail: 'A practical service for busy households that want the week’s laundry handled in one go.',
-    image: IMAGES.household,
-    priceFrom: priceOf('wash-dry-fold'),
-    unit: 'per kg',
-  },
-  {
-    id: 'corporate',
-    name: 'Corporate & Commercial',
-    summary: 'Uniforms and linens for offices, salons, restaurants and stays.',
-    detail:
-      'Scheduled collections and consistent standards for businesses, with arrangements agreed per account.',
-    image: IMAGES.corporate,
-    priceFrom: null,
-    unit: 'by arrangement',
-  },
-  {
-    id: 'collection',
-    name: 'Collection & Delivery',
-    summary: 'We collect from your door and return everything finished.',
-    detail: 'Book a time that suits you. Collection areas are confirmed when you enquire.',
-    image: IMAGES.delivery,
-    priceFrom: null,
-    unit: 'quoted by location',
   },
 ]
-
-export function formatPrice(amount: number | null, unit?: string) {
-  if (amount === null) return 'KSh [—]'
-  return `KSh ${amount.toLocaleString('en-KE')}${unit ? ` ${unit}` : ''}`
-}
