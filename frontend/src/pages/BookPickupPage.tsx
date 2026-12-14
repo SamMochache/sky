@@ -1,11 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { AlertCircle, ArrowLeft, ArrowRight, Check, MessageCircle, Phone } from 'lucide-react'
+import { AlertCircle, ArrowLeft, ArrowRight, MessageCircle, Phone } from 'lucide-react'
 
 import { Logo } from '../components/layout/Logo'
 import { Seo } from '../components/layout/Seo'
 import { BRAND, telLink, whatsappLink } from '../shared/laundry/brand'
-import { IMAGES, SERVICES } from '../shared/laundry/content'
+import { IMAGES } from '../shared/laundry/content'
 import { formatKenyanPhone, formatLocalInput, normaliseKenyanPhone } from '../shared/laundry/phone'
 import { PRICE_CATEGORIES, formatKsh, type PriceItem } from '../shared/laundry/pricing'
 
@@ -40,6 +40,10 @@ export default function BookAPickup(props: Props) {
 
   const next = () => {
     const errs = validateStep(step, form)
+    if (step === 'service' && selectedItems.some((item) => {
+      const quantity = Number(quantities[item.id])
+      return !Number.isFinite(quantity) || quantity <= 0 || (item.unit === 'item' && !Number.isInteger(quantity))
+    })) errs.service = 'Enter a valid quantity for each selected service.'
     setErrors(errs)
     if (Object.keys(errs).length) return
     setStep(STEPS[idx + 1]?.id ?? 'handoff')
