@@ -6,7 +6,6 @@ import { IMAGES } from '../../shared/laundry/content'
 export function Story() {
   return (
     <section id="story" aria-labelledby="story-title" className="scroll-mt-20 bg-ivory-soft">
-      {/* Lake band */}
       <div className="relative">
         <img
           src={IMAGES.lake}
@@ -18,87 +17,73 @@ export function Story() {
         <div className="absolute inset-0 flex items-end">
           <div className="mx-auto w-full max-w-[1320px] px-5 pb-10 sm:px-8 lg:px-12 lg:pb-14">
             <p className="font-display text-2xl text-ivory italic sm:text-3xl">
-              Nam Lolwe — <span className="text-ivory/80">the lake without end.</span>
+              Care is personal. <span className="text-ivory/80">It always has been.</span>
             </p>
           </div>
         </div>
       </div>
 
       <div className="mx-auto max-w-[1320px] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
-        {/* Founder story */}
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          <figure className="mx-auto w-full max-w-[420px] lg:col-span-5 lg:mx-0">
-            <div className="overflow-hidden bg-stone">
-              <img
-                src="/images/freshspin-founder.webp"
-                alt="Founder of FreshSpin Laundry"
-                loading="lazy"
-                className="aspect-[4/5] w-full object-cover object-center"
-              />
-            </div>
-            <figcaption className="mt-4 text-xs font-semibold tracking-[0.16em] text-gold-deep uppercase">
+          <figure className="mx-auto w-full max-w-[420px] overflow-hidden bg-stone lg:col-span-5">
+            <img
+              src="/images/freshspin-founder.jpg"
+              alt="Founder of FreshSpin Laundry"
+              loading="lazy"
+              className="aspect-[4/5] w-full object-cover object-[center_34%]"
+            />
+            <figcaption className="bg-forest px-5 py-4 text-sm text-ivory">
               The founder of FreshSpin Laundry
             </figcaption>
           </figure>
-          <div className="space-y-6 text-[1.05rem] leading-relaxed text-muted lg:col-span-6 lg:col-start-7">
-            <p className="text-xs font-semibold tracking-[0.2em] text-gold-deep uppercase">
-              The person behind the care
-            </p>
+
+          <div className="lg:col-span-6 lg:col-start-7">
+            <p className="text-xs font-semibold tracking-[0.2em] text-gold-deep uppercase">The person behind the care</p>
             <h2
               id="story-title"
-              className="font-display text-5xl leading-[1] font-medium tracking-tight text-forest sm:text-6xl"
+              className="mt-5 font-display text-5xl leading-[1] font-medium tracking-tight text-forest sm:text-6xl"
             >
-              A little more time for <span className="italic text-ink">what matters.</span>
+              A simple belief. <span className="block italic text-ink">A personal promise.</span>
             </h2>
-            <p className="text-ink">
-              FreshSpin Laundry began with a simple belief: laundry may be part of everyday life,
-              but it shouldn't have to take over your day. Behind the business is a founder who
-              wants people to feel confident handing over the things they wear and the things they
-              make a home with.
-            </p>
-            <p>
-              That belief shapes the way we serve our customers — with care for every load,
-              clear communication and convenient pick-up and delivery. Whether it is a family's
-              weekly wash, fresh bedding, or regular laundry support for a business, the aim is
-              the same: make the experience dependable and uncomplicated.
-            </p>
-            <p>
-              We know your time matters. FreshSpin is here to take one task off your list, return
-              your laundry fresh and ready, and give you a little more room for the people and
-              moments that matter most.
-            </p>
+            <div className="mt-8 space-y-6 text-[1.05rem] leading-relaxed text-muted">
+              <p className="text-ink first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-[4.2rem] first-letter:leading-[0.8] first-letter:text-forest">
+                {BRAND.name} was built around a belief that good service should make everyday life feel a little lighter. Laundry may be a routine, but the clothes and home essentials entrusted to us are personal.
+              </p>
+              <p>
+                Behind the business is a founder who wants customers to feel confident that their garments are being handled with attention, respect and care. That belief shapes the way we approach every wash, every press and every collection.
+              </p>
+              <p>
+                We know Nairobi life is busy. Work, family and the people who matter deserve your time. FreshSpin is here to take one recurring task off your list with dependable laundry care and convenient pick-up and delivery.
+              </p>
+              <p>
+                Whether it is the clothes you wear to work, the bedding your family comes home to, or the linen your business relies on, our promise is simple: treat every item with care and make the experience straightforward.
+              </p>
+            </div>
+            <blockquote className="mt-10 border-l-2 border-gold pl-6">
+              <p className="font-display text-[1.9rem] leading-snug text-forest italic">
+                “Fresh clean care — with the attention every item deserves.”
+              </p>
+              <footer className="mt-3 text-xs font-semibold tracking-[0.16em] text-gold-deep uppercase">
+                The FreshSpin promise
+              </footer>
+            </blockquote>
           </div>
         </div>
 
         <RippleRule />
 
-        {/* Standard of care */}
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <figure className="overflow-hidden bg-stone lg:col-span-5">
-            <img
-              src={IMAGES.delicates}
-              alt="Hands placing a folded silk blouse and knit cardigan into a green garment box"
-              loading="lazy"
-              className="aspect-[4/5] w-full object-cover"
-            />
-          </figure>
-          <div className="flex flex-col justify-center lg:col-span-6 lg:col-start-7">
-            <h2 className="font-display text-5xl leading-[1] font-medium tracking-tight text-forest sm:text-6xl">
-              More Than Laundry. <span className="block italic text-ink">A Standard of Care.</span>
-            </h2>
-            <p className="mt-8 text-[1.05rem] leading-relaxed text-muted">
-              Quality workmanship is a matter of pride. It shows in a collar pressed flat, a hem left
-              untouched by heat, a duvet returned completely dry. It shows in answering the phone, and
-              in arriving when we said we would.
-            </p>
-            <blockquote className="mt-10 border-l-2 border-gold pl-6">
-              <p className="font-display text-[1.9rem] leading-snug text-forest italic">
-                “Treat every garment as if its owner were standing beside you.”
-              </p>
-              <footer className="mt-3 text-xs font-semibold tracking-[0.16em] text-gold-deep uppercase">
-                The principle we work by
-              </footer>
-            </blockquote>
+        <div className="grid gap-8 sm:grid-cols-3">
+          <div>
+            <h3 className="font-display text-2xl text-forest">Care in every wash</h3>
+            <p className="mt-3 text-sm leading-relaxed text-muted">Thoughtful handling for everyday garments and household essentials.</p>
+          </div>
+          <div>
+            <h3 className="font-display text-2xl text-forest">Convenience that counts</h3>
+            <p className="mt-3 text-sm leading-relaxed text-muted">Regular plans and pick-up and delivery help make laundry easier to manage.</p>
+          </div>
+          <div>
+            <h3 className="font-display text-2xl text-forest">Service you can rely on</h3>
+            <p className="mt-3 text-sm leading-relaxed text-muted">Clear prices, straightforward communication and care taken with every order.</p>
           </div>
         </div>
       </div>
