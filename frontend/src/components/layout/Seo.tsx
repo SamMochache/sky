@@ -33,13 +33,13 @@ export function Seo({ title, description }: Props) {
       name: BRAND.name,
       description: BRAND.positioning,
       telephone: BRAND.phoneE164,
-      email: BRAND.email,
       address: {
         '@type': 'PostalAddress',
         streetAddress: BRAND.address,
         addressLocality: 'Nairobi',
         addressCountry: 'KE',
       },
+      openingHours: 'Mo-Sa 08:00-20:00',
       areaServed: 'Nairobi',
       currenciesAccepted: 'KES',
       makesOffer: SERVICES.map((s) => ({
