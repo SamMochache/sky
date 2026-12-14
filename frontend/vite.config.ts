@@ -14,7 +14,6 @@ export default defineConfig({
         main: resolve(root, 'index.html'),
         "book-a-pickup": resolve(root, 'pages/book-a-pickup/index.html'),
         "home": resolve(root, 'pages/home/index.html'),
-        "laundry-website": resolve(root, 'pages/laundry-website/index.html'),
       },
     },
   },
