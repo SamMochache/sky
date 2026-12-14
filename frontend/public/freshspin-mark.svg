@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">FreshSpin Laundry mark</title>
+  <defs>
+    <linearGradient id="water" x1="14" y1="14" x2="108" y2="112" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#55C8F2"/>
+      <stop offset="1" stop-color="#147DBB"/>
+    </linearGradient>
+  </defs>
+  <path d="M22 35C34 14 61 6 85 14c15 5 27 17 32 32" fill="none" stroke="url(#water)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M108 91c-10 19-31 29-52 25-13-2-24-9-31-19" fill="none" stroke="#39A9D9" stroke-width="7" stroke-linecap="round"/>
+  <rect x="30" y="28" width="68" height="75" rx="13" fill="#F7FBFE" stroke="#164A86" stroke-width="5"/>
+  <path d="M31 45h66" stroke="#164A86" stroke-width="4"/>
+  <circle cx="43" cy="37" r="2.8" fill="#36A9DB"/>
+  <circle cx="53" cy="37" r="2.8" fill="#7650A5"/>
+  <circle cx="64" cy="72" r="22" fill="#E7F7FD" stroke="#188BC6" stroke-width="5"/>
+  <circle cx="64" cy="72" r="13" fill="none" stroke="#5BC5E9" stroke-width="4"/>
+  <path d="M52 74c5-10 14-13 22-8" fill="none" stroke="#7650A5" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="17" cy="58" r="7" fill="#55C8F2"/>
+  <circle cx="108" cy="24" r="5" fill="#7650A5"/>
+  <circle cx="111" cy="66" r="4" fill="#55C8F2"/>
+  <path d="M15 83c5 2 8 6 9 11M105 105c-6-1-10-4-13-9" fill="none" stroke="#39A9D9" stroke-width="3" stroke-linecap="round"/>
+</svg>
