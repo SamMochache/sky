@@ -1,17 +1,17 @@
 import React, { useEffect } from 'react'
 
-import { SiteHeader } from '../shared/laundry/SiteHeader'
-import { SiteFooter } from '../shared/laundry/SiteFooter'
-import { Seo } from '../shared/laundry/Seo'
+import { SiteHeader } from '../components/layout/SiteHeader'
+import { SiteFooter } from '../components/layout/SiteFooter'
+import { Seo } from '../components/layout/Seo'
 
-import { Hero } from './components/Hero'
-import { Services } from './components/Services'
-import { HowItWorks } from './components/HowItWorks'
-import { WhyUs } from './components/WhyUs'
-import { Story } from './components/Story'
-import { Pricing } from './components/Pricing'
-import { Testimonials } from './components/Testimonials'
-import { Contact } from './components/Contact'
+import { Hero } from '../components/home/Hero'
+import { Services } from '../components/home/Services'
+import { HowItWorks } from '../components/home/HowItWorks'
+import { WhyUs } from '../components/home/WhyUs'
+import { Story } from '../components/home/Story'
+import { Pricing } from '../components/home/Pricing'
+import { Testimonials } from '../components/home/Testimonials'
+import { Contact } from '../components/home/Contact'
 
 type Props = Partial<typeof args> & {
   onBook?: (serviceId?: string) => void

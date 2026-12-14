@@ -2,8 +2,8 @@ import React from 'react'
 
 import { Logo } from './Logo'
 import { NAV_LINKS } from './SiteHeader'
-import { BRAND, mailLink, telLink, whatsappLink } from './brand'
-import { SERVICES } from './content'
+import { BRAND, mailLink, telLink, whatsappLink } from '../../shared/laundry/brand'
+import { SERVICES } from '../../shared/laundry/content'
 
 type Props = {
   onNavigate?: (sectionId: string) => void
