@@ -10,6 +10,7 @@ export const NAV_LINKS = [
   { id: 'how-it-works', label: 'How it works' },
   { id: 'story', label: 'Our story' },
   { id: 'pricing', label: 'Pricing' },
+  { id: 'plans', label: 'Weekly & Monthly' },
   { id: 'contact', label: 'Contact' },
 ]
 
