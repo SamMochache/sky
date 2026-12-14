@@ -25,12 +25,12 @@ export default function BookAPickup(props: Props) {
   const { step: startStep, service, prefilled, showErrors, onExit } = { ...args, ...props }
 
   const [step, setStep] = useState<Step>(startStep as Step)
-  const [form, setForm] = useState<Form>(() => ({ ...(prefilled ? SAMPLE : EMPTY), service: service ? [service] : [] }))
+  const [form, setForm] = useState<Form>(() => ({ ...(prefilled ? SAMPLE : EMPTY), service: initialServiceIds(service) }))
   const [quantities, setQuantities] = useState<Record<string, string>>({})
-  const [errors, setErrors] = useState<Errors>(() => (showErrors ? validateStep(startStep as Step, { ...(prefilled ? SAMPLE : EMPTY), service: service ? [service] : [] }) : {}))
+  const [errors, setErrors] = useState<Errors>(() => (showErrors ? validateStep(startStep as Step, { ...(prefilled ? SAMPLE : EMPTY), service: initialServiceIds(service) }) : {}))
 
   useEffect(() => setStep(startStep as Step), [startStep])
-  useEffect(() => setForm((f) => ({ ...f, service: service ? [service] : [] })), [service])
+  useEffect(() => setForm((f) => ({ ...f, service: initialServiceIds(service) })), [service])
 
   const idx = STEPS.findIndex((s) => s.id === step)
   const set = <K extends keyof Form>(k: K, v: Form[K]) => {
@@ -48,7 +48,7 @@ export default function BookAPickup(props: Props) {
 
   const message = useMemo(() => composeMessage(form, quantities), [form, quantities])
   const selectedItems = PRICE_CATEGORIES.flatMap((category) => category.items).filter((item) => form.service.includes(item.id))
-  const estimate = selectedItems.reduce((sum, item) => sum + item.price * Math.max(0, Number(quantities[item.id] || 1)), 0)
+  const estimate = selectedItems.reduce((sum, item) => sum + item.price * Math.max(0, Number(quantities[item.id] ?? 1)), 0)
   const toggleService = (item: PriceItem, checked: boolean) => {
     setForm((current) => ({ ...current, service: checked ? [...current.service, item.id] : current.service.filter((id) => id !== item.id) }))
     if (checked) setQuantities((current) => ({ ...current, [item.id]: current[item.id] || '1' }))
@@ -149,7 +149,7 @@ export default function BookAPickup(props: Props) {
                                 {on && (
                                   <label className="mt-3 flex items-center justify-between gap-3 border-t border-ink/10 pt-3 text-xs text-muted">
                                     <span>{item.unit === 'kg' ? 'Weight (kg)' : 'Number of items'}</span>
-                                    <input type="number" min="0.1" step={item.unit === 'kg' ? '0.1' : '1'} value={quantities[item.id] || '1'} onChange={(event) => setQuantities((current) => ({ ...current, [item.id]: event.target.value }))} className="w-24 border border-ink/15 bg-ivory px-2 py-1.5 text-right text-sm text-ink outline-none focus:border-forest" />
+                                    <input type="number" min="0.1" step={item.unit === 'kg' ? '0.1' : '1'} value={quantities[item.id] ?? '1'} onChange={(event) => setQuantities((current) => ({ ...current, [item.id]: event.target.value }))} className="w-24 border border-ink/15 bg-ivory px-2 py-1.5 text-right text-sm text-ink outline-none focus:border-forest" />
                                   </label>
                                 )}
                               </div>
@@ -229,7 +229,7 @@ export default function BookAPickup(props: Props) {
                 <div>
                   <h2 className="text-lg font-semibold">Check your booking request</h2>
                   <dl className="mt-6 divide-y divide-ink/10 border-y border-ink/10">
-                    <ReviewRow label="Services" onEdit={() => setStep('service')}>{selectedItems.map((item) => `${item.name} × ${quantities[item.id] || '1'} ${item.unit === 'kg' ? 'kg' : 'item(s)'}`).join(', ')}</ReviewRow>
+                    <ReviewRow label="Services" onEdit={() => setStep('service')}>{selectedItems.map((item) => `${item.name} × ${quantities[item.id] ?? '1'} ${item.unit === 'kg' ? 'kg' : 'item(s)'}`).join(', ')}</ReviewRow>
                     <ReviewRow label="Estimate" onEdit={() => setStep('service')}>{formatKsh(estimate)} · subject to final weighing/check</ReviewRow>
                     <ReviewRow label="Name" onEdit={() => setStep('details')}>{form.name}</ReviewRow>
                     <ReviewRow label="Phone" onEdit={() => setStep('details')}>{displayPhone(form.phone)}</ReviewRow>
@@ -305,7 +305,7 @@ export default function BookAPickup(props: Props) {
 
 export const args = {
   step: 'service',
-  service: ['wash-fold'],
+  service: 'wash-fold',
   prefilled: false,
   showErrors: false,
 }
@@ -335,7 +335,7 @@ type Errors = Partial<Record<keyof Form, string>>
 
 const EMPTY: Form = { service: [], name: '', phone: '', whatsappSame: true, whatsapp: '', area: '', address: '', date: '', time: 'Morning', notes: '' }
 const SAMPLE: Form = {
-  service: 'wash-fold',
+  service: ['wash-fold'],
   name: 'Wanjiru Odhiambo',
   phone: '712 345 678',
   whatsappSame: true,
@@ -364,10 +364,18 @@ function validateStep(step: Step, f: Form): Errors {
   return e
 }
 
+function initialServiceIds(service?: string) {
+  if (!service) return []
+  if (service === 'curtains') return ['curtains-sheers']
+  if (service === 'duvet-wash') return ['duvet-4x6']
+  if (service === 'ironing') return ['iron-shirts']
+  return [service]
+}
+
 function composeMessage(f: Form, quantities: Record<string, string>) {
   const items = PRICE_CATEGORIES.flatMap((category) => category.items).filter((item) => f.service.includes(item.id))
-  const s = items.map((item) => `${item.name} × ${quantities[item.id] || '1'} ${item.unit === 'kg' ? 'kg' : 'item(s)'} — ${formatKsh(item.price * Number(quantities[item.id] || 1))}`).join('\n')
-  const estimate = items.reduce((sum, item) => sum + item.price * Number(quantities[item.id] || 1), 0)
+  const s = items.map((item) => `${item.name} × ${quantities[item.id] ?? '1'} ${item.unit === 'kg' ? 'kg' : 'item(s)'} — ${formatKsh(item.price * Number(quantities[item.id] ?? 1))}`).join('\n')
+  const estimate = items.reduce((sum, item) => sum + item.price * Number(quantities[item.id] ?? 1), 0)
   return [
     `Hello ${BRAND.name}, I'd like to book a pickup.`,
     '',
