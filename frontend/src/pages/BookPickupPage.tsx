@@ -7,6 +7,7 @@ import { Seo } from '../components/layout/Seo'
 import { BRAND, telLink, whatsappLink } from '../shared/laundry/brand'
 import { IMAGES, SERVICES } from '../shared/laundry/content'
 import { formatKenyanPhone, formatLocalInput, normaliseKenyanPhone } from '../shared/laundry/phone'
+import { PRICE_CATEGORIES, formatKsh, type PriceItem } from '../shared/laundry/pricing'
 
 type Step = 'service' | 'details' | 'collection' | 'review' | 'handoff'
 type Props = Partial<typeof args> & { onExit?: () => void }
@@ -24,11 +25,12 @@ export default function BookAPickup(props: Props) {
   const { step: startStep, service, prefilled, showErrors, onExit } = { ...args, ...props }
 
   const [step, setStep] = useState<Step>(startStep as Step)
-  const [form, setForm] = useState<Form>(() => (prefilled ? { ...SAMPLE, service } : { ...EMPTY, service }))
-  const [errors, setErrors] = useState<Errors>(() => (showErrors ? validateStep(startStep as Step, prefilled ? SAMPLE : EMPTY) : {}))
+  const [form, setForm] = useState<Form>(() => ({ ...(prefilled ? SAMPLE : EMPTY), service: service ? [service] : [] }))
+  const [quantities, setQuantities] = useState<Record<string, string>>({})
+  const [errors, setErrors] = useState<Errors>(() => (showErrors ? validateStep(startStep as Step, { ...(prefilled ? SAMPLE : EMPTY), service: service ? [service] : [] }) : {}))
 
   useEffect(() => setStep(startStep as Step), [startStep])
-  useEffect(() => setForm((f) => ({ ...f, service })), [service])
+  useEffect(() => setForm((f) => ({ ...f, service: service ? [service] : [] })), [service])
 
   const idx = STEPS.findIndex((s) => s.id === step)
   const set = <K extends keyof Form>(k: K, v: Form[K]) => {
@@ -44,7 +46,14 @@ export default function BookAPickup(props: Props) {
   }
   const back = () => (idx > 0 ? setStep(STEPS[idx - 1].id) : onExit?.())
 
-  const message = useMemo(() => composeMessage(form), [form])
+  const message = useMemo(() => composeMessage(form, quantities), [form, quantities])
+  const selectedItems = PRICE_CATEGORIES.flatMap((category) => category.items).filter((item) => form.service.includes(item.id))
+  const estimate = selectedItems.reduce((sum, item) => sum + item.price * Math.max(0, Number(quantities[item.id] || 1)), 0)
+  const toggleService = (item: PriceItem, checked: boolean) => {
+    setForm((current) => ({ ...current, service: checked ? [...current.service, item.id] : current.service.filter((id) => id !== item.id) }))
+    if (checked) setQuantities((current) => ({ ...current, [item.id]: current[item.id] || '1' }))
+    if (errors.service) setErrors((current) => ({ ...current, service: undefined }))
+  }
 
   return (
     <div className="min-h-full bg-ivory font-sans text-ink">
@@ -124,22 +133,40 @@ export default function BookAPickup(props: Props) {
                 <fieldset>
                   <legend className="text-lg font-semibold">What would you like us to take care of?</legend>
                   <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-[repeat(2,minmax(0,1fr))]">
-                    {SERVICES.map((s) => {
-                      const on = form.service === s.id
-                      return (
-                        <label key={s.id} className={`flex cursor-pointer items-center gap-4 border p-3 transition-colors duration-150 ${on ? 'border-forest bg-forest/[0.04]' : 'border-ink/12 hover:border-ink/30'}`}>
-                          <input type="radio" name="service" value={s.id} checked={on} onChange={() => set('service', s.id)} className="sr-only" />
-                          <img src={s.image} alt="" className="size-14 shrink-0 object-cover" loading="lazy" />
-                          <span className="min-w-0 flex-1">
-                            <span className="block font-display text-xl leading-tight text-forest">{s.name}</span>
-                            <span className="mt-0.5 block truncate text-xs text-muted">{s.summary}</span>
-                          </span>
-                          <span className={`grid size-5 shrink-0 place-items-center rounded-full border ${on ? 'border-forest bg-forest text-ivory' : 'border-ink/25'}`}>
-                            {on && <Check className="size-3" strokeWidth={3} />}
-                          </span>
-                        </label>
-                      )
-                    })}
+                    {PRICE_CATEGORIES.map((category) => (
+                      <section key={category.id} className="sm:col-span-2">
+                        <h3 className="mb-3 text-sm font-semibold tracking-[0.12em] text-forest uppercase">{category.name}</h3>
+                        <div className="grid gap-2 sm:grid-cols-2">
+                          {category.items.map((item) => {
+                            const on = form.service.includes(item.id)
+                            return (
+                              <div key={item.id} className={`border p-3 transition-colors ${on ? 'border-forest bg-forest/[0.04]' : 'border-ink/12'}`}>
+                                <label className="flex cursor-pointer items-center gap-3">
+                                  <input type="checkbox" checked={on} onChange={(event) => toggleService(item, event.target.checked)} className="size-5 shrink-0 accent-[#193C35]" />
+                                  <span className="min-w-0 flex-1 text-sm font-medium text-ink">{item.name}</span>
+                                  <span className="whitespace-nowrap text-sm font-semibold text-forest">{formatKsh(item.price)} <span className="text-xs font-normal text-muted">/{item.unit === 'kg' ? 'kg' : 'item'}</span></span>
+                                </label>
+                                {on && (
+                                  <label className="mt-3 flex items-center justify-between gap-3 border-t border-ink/10 pt-3 text-xs text-muted">
+                                    <span>{item.unit === 'kg' ? 'Weight (kg)' : 'Number of items'}</span>
+                                    <input type="number" min="0.1" step={item.unit === 'kg' ? '0.1' : '1'} value={quantities[item.id] || '1'} onChange={(event) => setQuantities((current) => ({ ...current, [item.id]: event.target.value }))} className="w-24 border border-ink/15 bg-ivory px-2 py-1.5 text-right text-sm text-ink outline-none focus:border-forest" />
+                                  </label>
+                                )}
+                              </div>
+                            )
+                          })}
+                        </div>
+                      </section>
+                    ))}
+                    {selectedItems.length > 0 && (
+                      <div className="sm:col-span-2 border border-forest/20 bg-forest/[0.04] p-4">
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="text-sm font-semibold text-forest">Estimated total</span>
+                          <strong className="text-xl text-forest">{formatKsh(estimate)}</strong>
+                        </div>
+                        <p className="mt-2 text-xs leading-relaxed text-muted">This is an estimate based on the quantities entered. Final pricing is confirmed after weighing or checking your items.</p>
+                      </div>
+                    )}
                   </div>
                   {errors.service && <ErrorText>{errors.service}</ErrorText>}
                 </fieldset>
@@ -202,7 +229,8 @@ export default function BookAPickup(props: Props) {
                 <div>
                   <h2 className="text-lg font-semibold">Check your booking request</h2>
                   <dl className="mt-6 divide-y divide-ink/10 border-y border-ink/10">
-                    <ReviewRow label="Service" onEdit={() => setStep('service')}>{SERVICES.find((s) => s.id === form.service)?.name}</ReviewRow>
+                    <ReviewRow label="Services" onEdit={() => setStep('service')}>{selectedItems.map((item) => `${item.name} × ${quantities[item.id] || '1'} ${item.unit === 'kg' ? 'kg' : 'item(s)'}`).join(', ')}</ReviewRow>
+                    <ReviewRow label="Estimate" onEdit={() => setStep('service')}>{formatKsh(estimate)} · subject to final weighing/check</ReviewRow>
                     <ReviewRow label="Name" onEdit={() => setStep('details')}>{form.name}</ReviewRow>
                     <ReviewRow label="Phone" onEdit={() => setStep('details')}>{displayPhone(form.phone)}</ReviewRow>
                     <ReviewRow label="WhatsApp" onEdit={() => setStep('details')}>{form.whatsappSame ? 'Same as phone' : displayPhone(form.whatsapp)}</ReviewRow>
@@ -277,7 +305,7 @@ export default function BookAPickup(props: Props) {
 
 export const args = {
   step: 'service',
-  service: 'wash-fold',
+  service: ['wash-fold'],
   prefilled: false,
   showErrors: false,
 }
@@ -292,7 +320,7 @@ export const argTypes = {
 /* ---------- helpers ---------- */
 
 type Form = {
-  service: string
+  service: string[]
   name: string
   phone: string
   whatsappSame: boolean
@@ -305,7 +333,7 @@ type Form = {
 }
 type Errors = Partial<Record<keyof Form, string>>
 
-const EMPTY: Form = { service: '', name: '', phone: '', whatsappSame: true, whatsapp: '', area: '', address: '', date: '', time: 'Morning', notes: '' }
+const EMPTY: Form = { service: [], name: '', phone: '', whatsappSame: true, whatsapp: '', area: '', address: '', date: '', time: 'Morning', notes: '' }
 const SAMPLE: Form = {
   service: 'wash-fold',
   name: 'Wanjiru Odhiambo',
@@ -321,7 +349,7 @@ const SAMPLE: Form = {
 
 function validateStep(step: Step, f: Form): Errors {
   const e: Errors = {}
-  if (step === 'service' && !f.service) e.service = 'Choose a service to continue.'
+  if (step === 'service' && !f.service.length) e.service = 'Choose at least one service to continue.'
   if (step === 'details') {
     if (f.name.trim().length < 2) e.name = 'Please enter your name.'
     if (!normaliseKenyanPhone(f.phone)) e.phone = 'Enter a valid Kenyan number, e.g. 712 345 678.'
@@ -336,12 +364,15 @@ function validateStep(step: Step, f: Form): Errors {
   return e
 }
 
-function composeMessage(f: Form) {
-  const s = SERVICES.find((x) => x.id === f.service)?.name ?? ''
+function composeMessage(f: Form, quantities: Record<string, string>) {
+  const items = PRICE_CATEGORIES.flatMap((category) => category.items).filter((item) => f.service.includes(item.id))
+  const s = items.map((item) => `${item.name} × ${quantities[item.id] || '1'} ${item.unit === 'kg' ? 'kg' : 'item(s)'} — ${formatKsh(item.price * Number(quantities[item.id] || 1))}`).join('\n')
+  const estimate = items.reduce((sum, item) => sum + item.price * Number(quantities[item.id] || 1), 0)
   return [
     `Hello ${BRAND.name}, I'd like to book a pickup.`,
     '',
-    `Service: ${s}`,
+    `Services:\n${s}`,
+    `Estimated total: ${formatKsh(estimate)} (subject to final weighing/check)`, 
     `Name: ${f.name}`,
     `Phone: ${displayPhone(f.phone)}`,
     `WhatsApp: ${f.whatsappSame ? 'same as phone' : displayPhone(f.whatsapp)}`,
