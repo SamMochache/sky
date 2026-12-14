@@ -10,12 +10,10 @@ frontend/
 ├── pages/
 │   ├── home/index.html
 │   └── book-a-pickup/index.html
-├── vite.config.ts
+├── public/
 └── src/
     ├── main.tsx
-    ├── components/
-    │   ├── home/
-    │   └── layout/
+    ├── components/home/
     ├── pages/
     │   ├── HomePage.tsx
     │   └── BookPickupPage.tsx
@@ -39,8 +37,7 @@ Create a production build with `npm run build` and preview it with `npm run prev
 - Services and imagery: `src/shared/laundry/content.ts`
 - Service prices and package definitions: `src/shared/laundry/pricing.ts`
 - Homepage sections: `src/components/home/`
-- Shared site chrome: `src/components/layout/`
 - Booking flow: `src/pages/BookPickupPage.tsx`
 - Global design tokens and typography: `src/styles/theme.css`
 
-The booking flow prepares a request for the customer to send through WhatsApp or email. It does not persist bookings to a database.
+The booking flow currently prepares a request for the customer to send through WhatsApp or email. It does not persist bookings to a database.
