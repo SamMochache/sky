@@ -2,7 +2,7 @@ import React from 'react'
 
 import { Logo } from './Logo'
 import { NAV_LINKS } from './SiteHeader'
-import { BRAND, mailLink, telLink, whatsappLink } from '../../shared/laundry/brand'
+import { BRAND, telLink, whatsappLink } from '../../shared/laundry/brand'
 import { SERVICES } from '../../shared/laundry/content'
 
 type Props = {
@@ -74,11 +74,6 @@ export function SiteFooter({ onNavigate, onBook }: Props) {
                   className="transition-colors duration-150 hover:text-ivory"
                 >
                   WhatsApp {BRAND.whatsappDisplay}
-                </a>
-              </li>
-              <li>
-                <a href={mailLink} className="break-all transition-colors duration-150 hover:text-ivory">
-                  {BRAND.email}
                 </a>
               </li>
             </ul>
