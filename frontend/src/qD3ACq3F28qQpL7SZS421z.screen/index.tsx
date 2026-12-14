@@ -1,0 +1,75 @@
+import React, { useEffect } from 'react'
+
+import { SiteHeader } from '../shared/laundry/SiteHeader'
+import { SiteFooter } from '../shared/laundry/SiteFooter'
+import { Seo } from '../shared/laundry/Seo'
+
+import { Hero } from './components/Hero'
+import { Services } from './components/Services'
+import { HowItWorks } from './components/HowItWorks'
+import { WhyUs } from './components/WhyUs'
+import { Story } from './components/Story'
+import { Pricing } from './components/Pricing'
+import { Testimonials } from './components/Testimonials'
+import { Contact } from './components/Contact'
+
+type Props = Partial<typeof args> & {
+  onBook?: (serviceId?: string) => void
+  scrollTo?: string | null
+  onScrolled?: () => void
+}
+
+export default function Home(props: Props) {
+  const { contactState, menuOpen, onBook, scrollTo, onScrolled } = { ...args, ...props }
+
+  const navigate = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
+  useEffect(() => {
+    if (!scrollTo) return
+    const t = window.setTimeout(() => {
+      document.getElementById(scrollTo)?.scrollIntoView({ block: 'start' })
+      onScrolled?.()
+    }, 60)
+    return () => window.clearTimeout(t)
+  }, [scrollTo, onScrolled])
+
+  return (
+    <div className="min-h-full bg-ivory font-sans text-ink">
+      <Seo
+        title="Premium Laundry, Dry Cleaning & Garment Care in Nairobi"
+        description="Thoughtful garment care in Nairobi: wash & fold, dry cleaning, professional ironing, bedding, delicates and collection & delivery for homes and businesses."
+      />
+      <SiteHeader
+        onNavigate={navigate}
+        onBook={() => onBook?.()}
+        onHome={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        initiallyOpen={menuOpen}
+      />
+      <main>
+        <Hero onBook={() => onBook?.()} onExplore={() => navigate('services')} />
+        <Services onEnquire={(id) => onBook?.(id)} />
+        <HowItWorks onBook={() => onBook?.()} />
+        <WhyUs />
+        <Story />
+        <Pricing onEnquire={(id) => onBook?.(id)} />
+        <Testimonials />
+        <Contact key={contactState} initialState={contactState as ContactState} onBook={() => onBook?.()} />
+      </main>
+      <SiteFooter onNavigate={navigate} onBook={onBook} />
+    </div>
+  )
+}
+
+type ContactState = 'default' | 'error' | 'ready'
+
+export const args = {
+  contactState: 'default',
+  menuOpen: false,
+}
+
+export const argTypes = {
+  contactState: { control: 'select', options: ['default', 'error', 'ready'] },
+  menuOpen: { control: 'boolean' },
+}
