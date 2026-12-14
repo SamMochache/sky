@@ -4,9 +4,9 @@
  * nothing else in the design needs to change.
  */
 export const BRAND = {
-  name: '[BRAND NAME]',
+  name: 'FreshSpin',
   /** Short wordmark used in the logo lockup. */
-  wordmark: '[BRAND NAME]',
+  wordmark: 'FreshSpin',
   tagline: 'Garment care · Nairobi',
   positioning: 'Exceptional garment care for the rhythm of modern Kenyan living.',
   city: 'Nairobi',
