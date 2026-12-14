@@ -21,7 +21,7 @@ const COMMITMENTS = [
   },
   {
     title: 'Transparent pricing',
-    body: 'You know what you are paying before we begin, agreed in writing on WhatsApp or email.',
+    body: 'You know what you are paying before we begin, agreed with you before the service begins.',
   },
   {
     title: 'Customer-focused service',
