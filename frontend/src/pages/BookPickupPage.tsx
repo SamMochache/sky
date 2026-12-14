@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { AlertCircle, ArrowLeft, ArrowRight, Check, Mail, MessageCircle, Phone } from 'lucide-react'
+import { AlertCircle, ArrowLeft, ArrowRight, Check, MessageCircle, Phone } from 'lucide-react'
 
 import { Logo } from '../components/layout/Logo'
 import { Seo } from '../components/layout/Seo'
-import { BRAND, mailLink, telLink, whatsappLink } from '../shared/laundry/brand'
+import { BRAND, telLink, whatsappLink } from '../shared/laundry/brand'
 import { IMAGES, SERVICES } from '../shared/laundry/content'
 import { formatKenyanPhone, formatLocalInput, normaliseKenyanPhone } from '../shared/laundry/phone'
 
@@ -193,7 +193,7 @@ export default function BookAPickup(props: Props) {
                     <textarea rows={4} value={form.notes} onChange={(e) => set('notes', e.target.value)} placeholder="Gate code, stains to look at, delicate items, hangers or folded…" className={`${inputCls()} resize-y`} />
                   </Field>
                   <p className="text-sm text-muted sm:col-span-2">
-                    Collection areas: {BRAND.serviceAreas}. We’ll confirm availability for your location when we reply.
+                    Pick-up and delivery are available. We’ll confirm collection details with you on WhatsApp.
                   </p>
                 </div>
               )}
@@ -312,8 +312,8 @@ const SAMPLE: Form = {
   phone: '712 345 678',
   whatsappSame: true,
   whatsapp: '',
-  area: '[Area]',
-  address: 'Apartment 4B, [Building name]',
+  area: 'Thome',
+  address: 'Apartment 4B',
   date: plusDays(2),
   time: 'Morning',
   notes: 'Two work shirts need extra attention on the collars. Please return on hangers.',
@@ -408,13 +408,8 @@ function ReviewRow({ label, onEdit, children }: { label: string; onEdit: () => v
 
 function SendButtons({ message, onSent }: { message: string; onSent: () => void }) {
   return (
-    <>
-      <a href={whatsappLink(message)} target="_blank" rel="noreferrer" onClick={onSent} className="inline-flex items-center justify-center gap-2 rounded-full bg-forest px-7 py-4 text-[0.75rem] font-semibold tracking-[0.14em] whitespace-nowrap text-ivory uppercase transition-colors duration-150 hover:bg-forest-deep">
-        <MessageCircle className="size-4" /> Send on WhatsApp
-      </a>
-      <a href={`${mailLink}?subject=${encodeURIComponent('Pickup booking request')}&body=${encodeURIComponent(message)}`} className="inline-flex items-center justify-center gap-2 rounded-full border border-forest/30 px-7 py-4 text-[0.75rem] font-semibold tracking-[0.14em] whitespace-nowrap text-forest uppercase transition-colors duration-150 hover:border-forest">
-        <Mail className="size-4" /> Send by email
-      </a>
-    </>
+    <a href={whatsappLink(message)} target="_blank" rel="noreferrer" onClick={onSent} className="inline-flex items-center justify-center gap-2 rounded-full bg-forest px-7 py-4 text-[0.75rem] font-semibold tracking-[0.14em] whitespace-nowrap text-ivory uppercase transition-colors duration-150 hover:bg-forest-deep">
+      <MessageCircle className="size-4" /> Send on WhatsApp
+    </a>
   )
 }
