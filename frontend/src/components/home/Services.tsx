@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, Plus } from 'lucide-react'
 
-import { SERVICES, formatPrice, type Service } from '../../shared/laundry/content'
+import { SERVICES, type Service } from '../../shared/laundry/content'
 
 type Props = { onEnquire: (serviceId: string) => void }
 
@@ -23,8 +23,7 @@ export function Services({ onEnquire }: Props) {
             Every garment, <span className="italic">properly</span> cared for.
           </h2>
           <p className="max-w-md text-base leading-relaxed text-muted lg:col-span-5 lg:justify-self-end">
-            From the week’s washing to the suit you wear to close a deal — eight services for
-            Nairobi homes and businesses, each handled with the same attention.
+            From everyday wash and fold to duvet washing and careful ironing, choose the service you need.
           </p>
         </div>
 
@@ -123,17 +122,6 @@ function ServiceDetail({
         </h3>
         <p className={`text-lg leading-relaxed text-ink ${compact ? '' : 'mt-5'}`}>{service.summary}</p>
         <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{service.detail}</p>
-
-        <dl className="mt-8 border-t border-ink/12 pt-5">
-          <dt className="text-xs font-semibold tracking-[0.16em] text-gold-deep uppercase">From</dt>
-          <dd className="mt-1 flex items-baseline gap-2">
-            <span className="font-display text-3xl text-forest">{formatPrice(service.priceFrom)}</span>
-            <span className="text-sm text-muted">{service.unit}</span>
-          </dd>
-          {service.priceFrom === null && (
-            <dd className="mt-1 text-xs text-muted">Pricing confirmed on enquiry.</dd>
-          )}
-        </dl>
 
         <button
           type="button"
