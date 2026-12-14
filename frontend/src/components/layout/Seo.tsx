@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 
-import { BRAND } from './brand'
-import { SERVICES } from './content'
+import { BRAND } from '../../shared/laundry/brand'
+import { SERVICES } from '../../shared/laundry/content'
 
 type Props = { title: string; description: string }
 

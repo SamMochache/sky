@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { BRAND } from './brand'
+import { BRAND } from '../../shared/laundry/brand'
 
 type Props = { tone?: 'dark' | 'light'; className?: string }
 

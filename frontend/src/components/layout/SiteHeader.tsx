@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, Phone, X } from 'lucide-react'
 
 import { Logo } from './Logo'
-import { BRAND, telLink } from './brand'
+import { BRAND, telLink } from '../../shared/laundry/brand'
 
 export const NAV_LINKS = [
   { id: 'services', label: 'Services' },
