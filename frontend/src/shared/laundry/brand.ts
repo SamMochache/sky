@@ -12,10 +12,10 @@ export const BRAND = {
   country: 'Kenya',
   address: '[Street address], [Area], Nairobi',
   /** E.164 format without spaces, used for tel: and wa.me links. */
-  phoneE164: '+254700000000',
-  phoneDisplay: '+254 7XX XXX XXX',
-  whatsappE164: '254700000000',
-  whatsappDisplay: '+254 7XX XXX XXX',
+  phoneE164: '+254725646557',
+  phoneDisplay: '0725 646 557',
+  whatsappE164: '254725646557',
+  whatsappDisplay: '0725 646 557',
   email: 'hello@[brandname].co.ke',
   hours: [
     { days: 'Monday – Friday', time: '[07:00 – 19:00]' },
