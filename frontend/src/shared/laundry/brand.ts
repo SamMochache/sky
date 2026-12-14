@@ -1,12 +1,11 @@
 /**
  * Single source of truth for every business detail on the site.
- * Replace the bracketed placeholders once the business confirms them —
- * nothing else in the design needs to change.
+ * Confirm the remaining contact and operating details before launch.
  */
 export const BRAND = {
-  name: '[BRAND NAME]',
+  name: 'FreshSpin',
   /** Short wordmark used in the logo lockup. */
-  wordmark: '[BRAND NAME]',
+  wordmark: 'FreshSpin',
   tagline: 'Garment care · Nairobi',
   positioning: 'Exceptional garment care for the rhythm of modern Kenyan living.',
   city: 'Nairobi',
