@@ -5,6 +5,7 @@ import { SiteFooter } from '../components/layout/SiteFooter'
 import { Seo } from '../components/layout/Seo'
 
 import { Hero } from '../components/home/Hero'
+import { BrandStatement } from '../components/home/BrandStatement'
 import { Services } from '../components/home/Services'
 import { HowItWorks } from '../components/home/HowItWorks'
 import { WhyUs } from '../components/home/WhyUs'
@@ -49,6 +50,7 @@ export default function Home(props: Props) {
       />
       <main>
         <Hero onBook={() => onBook?.()} onExplore={() => navigate('services')} />
+        <BrandStatement />
         <Services onEnquire={(id) => onBook?.(id)} />
         <HowItWorks onBook={() => onBook?.()} />
         <WhyUs />
