@@ -11,6 +11,7 @@ import { HowItWorks } from '../components/home/HowItWorks'
 import { WhyUs } from '../components/home/WhyUs'
 import { Story } from '../components/home/Story'
 import { Pricing } from '../components/home/Pricing'
+import { LaundryPlans } from '../components/home/LaundryPlans'
 import { Contact } from '../components/home/Contact'
 
 type Props = Partial<typeof args> & {
@@ -55,6 +56,7 @@ export default function Home(props: Props) {
         <WhyUs />
         <Story />
         <Pricing onEnquire={(id) => onBook?.(id)} />
+        <LaundryPlans />
         <Contact key={contactState} initialState={contactState as ContactState} onBook={() => onBook?.()} />
       </main>
       <SiteFooter onNavigate={navigate} onBook={onBook} />
