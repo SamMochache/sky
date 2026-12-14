@@ -284,7 +284,7 @@ export const args = {
 
 export const argTypes = {
   step: { control: 'select', options: ['service', 'details', 'collection', 'review', 'handoff'] },
-  service: { control: 'select', options: ['wash-fold', 'dry-cleaning', 'ironing', 'bedding', 'delicates', 'household', 'corporate', 'collection'] },
+  service: { control: 'select', options: ['wash-fold', 'curtains', 'pillows', 'duvet-wash', 'shoes', 'ironing'] },
   prefilled: { control: 'boolean' },
   showErrors: { control: 'boolean' },
 }
