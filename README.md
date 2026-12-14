@@ -1,6 +1,6 @@
-# SKY — Premium Laundry Website
+# FreshSpin — Laundry & Garment Care Website
 
-A React, TypeScript and Vite website for a premium Nairobi laundry and garment-care business.
+A React, TypeScript and Vite website for FreshSpin, a Nairobi laundry and garment-care brand.
 
 ## Project structure
 
