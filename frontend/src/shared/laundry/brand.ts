@@ -1,7 +1,6 @@
 /**
  * Single source of truth for every business detail on the site.
- * Replace the bracketed placeholders once the business confirms them —
- * nothing else in the design needs to change.
+ * Confirm the remaining contact and operating details before launch.
  */
 export const BRAND = {
   name: 'FreshSpin',
