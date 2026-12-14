@@ -6,15 +6,15 @@
 /* END TAILWIND IMPORTS — ALL OTHER CSS MUST GO BELOW THIS LINE */
 
 @theme {
-  --color-forest: #193c35;
-  --color-forest-deep: #122d28;
+  --color-forest: #164a86;
+  --color-forest-deep: #10345f;
   --color-ivory: #f6f2e9;
   --color-ivory-soft: #fbf9f4;
-  --color-gold: #b99a68;
-  --color-gold-deep: #8a6f43;
+  --color-gold: #55c8f2;
+  --color-gold-deep: #7650a5;
   --color-stone: #d9d4c9;
   --color-ink: #252724;
-  --color-muted: #5e605a;
+  --color-muted: #52677a;
 
   --font-display: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
   --font-sans: 'Manrope', 'Inter', system-ui, sans-serif;
