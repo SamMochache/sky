@@ -25,28 +25,47 @@ export function Story() {
       </div>
 
       <div className="mx-auto max-w-[1320px] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
-        {/* Heritage */}
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <h2
-            id="story-title"
-            className="font-display text-5xl leading-[1] font-medium tracking-tight text-forest sm:text-6xl lg:col-span-5"
-          >
-            Rooted in Heritage. <span className="block italic text-ink">Made for Modern Living.</span>
-          </h2>
+        {/* Founder story */}
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <figure className="mx-auto w-full max-w-[420px] lg:col-span-5 lg:mx-0">
+            <div className="overflow-hidden bg-stone">
+              <img
+                src="/images/freshspin-founder.webp"
+                alt="Founder of FreshSpin Laundry"
+                loading="lazy"
+                className="aspect-[4/5] w-full object-cover object-center"
+              />
+            </div>
+            <figcaption className="mt-4 text-xs font-semibold tracking-[0.16em] text-gold-deep uppercase">
+              The founder of FreshSpin Laundry
+            </figcaption>
+          </figure>
           <div className="space-y-6 text-[1.05rem] leading-relaxed text-muted lg:col-span-6 lg:col-start-7">
-            <p className="text-ink first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-[4.2rem] first-letter:leading-[0.8] first-letter:text-forest">
-              {BRAND.name} is a Kenyan-owned business, built in Nairobi by a family whose roots run back
-              to the shores of Lake Victoria. Where we come from, a guest is welcomed before they are
-              asked anything — and what they bring into your home is treated as your own.
+            <p className="text-xs font-semibold tracking-[0.2em] text-gold-deep uppercase">
+              The person behind the care
+            </p>
+            <h2
+              id="story-title"
+              className="font-display text-5xl leading-[1] font-medium tracking-tight text-forest sm:text-6xl"
+            >
+              A little more time for <span className="italic text-ink">what matters.</span>
+            </h2>
+            <p className="text-ink">
+              FreshSpin Laundry began with a simple belief: laundry may be part of everyday life,
+              but it shouldn't have to take over your day. Behind the business is a founder who
+              wants people to feel confident handing over the things they wear and the things they
+              make a home with.
             </p>
             <p>
-              We carry that hospitality into every order. Your clothes arrive as belongings, not
-              tickets: the shirt for Monday’s meeting, the dress for a wedding in Kisumu, the bedding
-              your children sleep in.
+              That belief shapes the way we serve our customers — with care for every load,
+              clear communication and convenient pick-up and delivery. Whether it is a family's
+              weekly wash, fresh bedding, or regular laundry support for a business, the aim is
+              the same: make the experience dependable and uncomplicated.
             </p>
             <p>
-              The city moves fast. Our work is to keep pace with it — reliably, on time and without
-              cutting corners — so you can spend your time on the things that matter more than laundry.
+              We know your time matters. FreshSpin is here to take one task off your list, return
+              your laundry fresh and ready, and give you a little more room for the people and
+              moments that matter most.
             </p>
           </div>
         </div>
