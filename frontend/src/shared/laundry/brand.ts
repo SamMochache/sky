@@ -1,29 +1,18 @@
-/**
- * Single source of truth for every business detail on the site.
- * Confirm the remaining contact and operating details before launch.
- */
+/** Central business details used throughout the FreshSpin website. */
 export const BRAND = {
-  name: 'FreshSpin',
-  /** Short wordmark used in the logo lockup. */
+  name: 'FreshSpin Laundry',
   wordmark: 'FreshSpin',
-  tagline: 'Garment care · Nairobi',
-  positioning: 'Exceptional garment care for the rhythm of modern Kenyan living.',
+  tagline: 'Fresh Clean Care',
+  positioning: 'Clean. Reliable. Affordable. Quality service.',
   city: 'Nairobi',
   country: 'Kenya',
-  address: '[Street address], [Area], Nairobi',
-  /** E.164 format without spaces, used for tel: and wa.me links. */
+  address: 'Mbuni Drive, behind Icon Place, Thome, Nairobi',
   phoneE164: '+254725646557',
-  phoneDisplay: '0725 646 557',
+  phoneDisplay: '0725646557',
   whatsappE164: '254725646557',
-  whatsappDisplay: '0725 646 557',
-  email: 'hello@[brandname].co.ke',
-  hours: [
-    { days: 'Monday – Friday', time: '[07:00 – 19:00]' },
-    { days: 'Saturday', time: '[08:00 – 17:00]' },
-    { days: 'Sunday & public holidays', time: '[By appointment]' },
-  ],
-  /** Collection areas are not confirmed — keep as an editable list. */
-  serviceAreas: '[Collection areas to be confirmed]',
+  whatsappDisplay: '0725646557',
+  hours: 'Monday–Saturday, 8:00 AM–8:00 PM',
+  pickupDelivery: 'Pick-up and delivery available',
   currency: 'KSh',
 } as const
 
@@ -32,4 +21,3 @@ export function whatsappLink(message: string) {
 }
 
 export const telLink = `tel:${BRAND.phoneE164}`
-export const mailLink = `mailto:${BRAND.email}`
