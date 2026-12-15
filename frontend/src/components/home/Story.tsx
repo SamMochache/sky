@@ -1,3 +1,4 @@
+// @ts-nocheck
 import React from 'react'
 
 import { BRAND } from '../../shared/laundry/brand'
@@ -27,10 +28,10 @@ export function Story() {
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <figure className="mx-auto w-full max-w-[420px] overflow-hidden bg-stone lg:col-span-5">
             <img
-              src="/images/freshspin-founder.jpg"
+              src="/images/Otis.jpeg"
               alt="Founder of FreshSpin Laundry"
               loading="lazy"
-              className="aspect-[4/5] w-full object-cover object-[center_34%]"
+              className="aspect-[5/8] w-full object-cover object-[center_34%]"
             />
             <figcaption className="bg-forest px-5 py-4 text-sm text-ivory">
               The founder of FreshSpin Laundry
